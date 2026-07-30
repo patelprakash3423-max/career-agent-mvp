@@ -1,0 +1,243 @@
+# ==============================================================================
+# AI Career Agent MVP — Docker Compose
+# Full local development stack
+# ==============================================================================
+
+version: "3.9"
+
+# ── Named Volumes ─────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  storage_data:
+    driver: local
+  logs_data:
+    driver: local
+
+# ── Custom Network ─────────────────────────────────────────────────────────────
+networks:
+  career_agent_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# ── Service Definitions ───────────────────────────────────────────────────────
+services:
+
+  # ── PostgreSQL Database ──────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: career_agent_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-career_agent}
+      POSTGRES_USER: ${POSTGRES_USER:-career_agent_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-career_agent_secret}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    networks:
+      - career_agent_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-career_agent_user} -d ${POSTGRES_DB:-career_agent}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    command: >
+      postgres
+        -c shared_preload_libraries=pg_stat_statements
+        -c pg_stat_statements.track=all
+        -c max_connections=200
+        -c log_min_duration_statement=1000
+        -c log_statement=ddl
+
+  # ── Redis Cache & Message Broker ─────────────────────────────────────────────
+  redis:
+    image: redis:7.4-alpine
+    container_name: career_agent_redis
+    restart: unless-stopped
+    command: >
+      redis-server
+        --requirepass ${REDIS_PASSWORD:-redis_secret}
+        --maxmemory 512mb
+        --maxmemory-policy allkeys-lru
+        --save 60 1
+        --loglevel notice
+    volumes:
+      - redis_data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - career_agent_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-redis_secret}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── FastAPI Application ───────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: career_agent_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-career_agent_user}:${POSTGRES_PASSWORD:-career_agent_secret}@postgres:5432/${POSTGRES_DB:-career_agent}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/0
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/2
+    volumes:
+      - .:/app                                    # hot-reload in development
+      - storage_data:/app/storage
+      - logs_data:/app/logs
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    networks:
+      - career_agent_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    command: >
+      python -m uvicorn main:app
+        --host 0.0.0.0
+        --port 8000
+        --reload
+        --reload-dir /app
+        --log-level info
+
+  # ── Celery Worker ─────────────────────────────────────────────────────────────
+  celery_worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: career_agent_celery_worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-career_agent_user}:${POSTGRES_PASSWORD:-career_agent_secret}@postgres:5432/${POSTGRES_DB:-career_agent}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/0
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/2
+    volumes:
+      - .:/app
+      - storage_data:/app/storage
+      - logs_data:/app/logs
+    networks:
+      - career_agent_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      celery -A app.tasks.celery_app worker
+        --loglevel=info
+        --concurrency=4
+        --queues=default,job_scraping,applications,notifications
+
+  # ── Celery Beat Scheduler ─────────────────────────────────────────────────────
+  celery_beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: career_agent_celery_beat
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-career_agent_user}:${POSTGRES_PASSWORD:-career_agent_secret}@postgres:5432/${POSTGRES_DB:-career_agent}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/0
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/2
+    volumes:
+      - .:/app
+      - logs_data:/app/logs
+    networks:
+      - career_agent_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      celery -A app.tasks.celery_app beat
+        --loglevel=info
+        --scheduler=celery.beat:PersistentScheduler
+
+  # ── Flower (Celery Monitoring) ────────────────────────────────────────────────
+  flower:
+    image: mher/flower:2.0
+    container_name: career_agent_flower
+    restart: unless-stopped
+    environment:
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:-redis_secret}@redis:6379/1
+      FLOWER_PORT: 5555
+      FLOWER_BASIC_AUTH: admin:flower_secret
+    ports:
+      - "5555:5555"
+    networks:
+      - career_agent_net
+    depends_on:
+      - redis
+    profiles:
+      - monitoring
+
+  # ── Adminer (Database UI) ─────────────────────────────────────────────────────
+  adminer:
+    image: adminer:4.8.1
+    container_name: career_agent_adminer
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: dracula
+    ports:
+      - "8080:8080"
+    networks:
+      - career_agent_net
+    depends_on:
+      - postgres
+    profiles:
+      - dev-tools
+
+  # ── Redis Commander (Redis UI) ────────────────────────────────────────────────
+  redis_commander:
+    image: rediscommander/redis-commander:latest
+    container_name: career_agent_redis_commander
+    restart: unless-stopped
+    environment:
+      REDIS_HOSTS: "local:redis:6379:0:${REDIS_PASSWORD:-redis_secret}"
+      HTTP_USER: admin
+      HTTP_PASSWORD: admin
+    ports:
+      - "8081:8081"
+    networks:
+      - career_agent_net
+    depends_on:
+      - redis
+    profiles:
+      - dev-tools

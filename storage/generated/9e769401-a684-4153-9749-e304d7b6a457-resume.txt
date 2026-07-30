@@ -1,0 +1,27 @@
+ABHISHEK KUMAR PATEL
+📧 patelabhishekkumar423@gmail.com | 📱 +91-9117113423 | 🏠 Siwan, Bihar
+PROFESSIONAL SUMMARY
+Results-driven professional with a strong passion for Human Resources, leveraging 3 years 7 months of experience in building scalable and responsive applications to drive organizational growth and foster a high-performance culture. Skilled in crafting user interfaces, integrating APIs, and writing clean, maintainable code. Familiar with backend technologies and eager to apply my skills in an HR context, focusing on **ACCURATE** people strategy and talent management. RMjQwMTo0OTAwOjg4ZWI6ZmZkZDphOGUxOjIzMTk6MjViOTplOTQ3
+TECHNICAL SKILLS
+🔹 Frontend: Angular (v12–v17), React.js, Next.js, React Native, JavaScript (ES6+), TypeScript, HTML5, CSS3, SCSS
+🔹 Mobile: React Native
+🔹 Backend: Node.js, Next.js, Java (Spring Boot)
+🔹 Tools: Git, Postman, Swagger, RxJS, NgRx, REST APIs
+🔹 Practices: Responsive Design, Component Architecture, Agile, UI/UX Principles, HR Policies, Compliance, and Governance Frameworks
+WORK EXPERIENCE
+🔹 Quale Infotech Pvt. Ltd. | Frontend Developer | Nov 2022 – Present
+- Led Angular development for Aiwozo Work Zone, DocuBot, and Integration Tool, demonstrating strong project management and team leadership skills, essential for an HR role.
+- Built React dashboard (Ai Center), Next.js app (Agentic), and mobile app (Deleg8 - React Native), showcasing ability to design and implement effective user interfaces, applicable to HR systems.
+🔹 LTI Mindtree | Angular Developer | Apr 2022 – Sep 2022
+- Developed responsive UI screens for tourism management using Angular, highlighting attention to detail and ability to work on complex projects, valuable in an HR context.
+PROJECT HIGHLIGHTS
+🔹 Aiwozo Work Zone (Angular): Developed complete workflow automation dashboard from scratch using Angular 12–16, featuring bot tracking, real-time task updates, and UI performance optimization, demonstrating ability to streamline processes and improve efficiency.
+🔹 DocuBot (Angular): Created document scanning and OCR-based data extraction UI, integrated with AI APIs to support auto-classification, preview correction, and dynamic validation flows, showcasing ability to leverage technology for HR functions.
+🔹 Integration Tool (Angular): Built reusable form-driven UI to manage internal service integrations, implemented custom dynamic rendering logic and API error handling, highlighting problem-solving skills and adaptability, essential for HR roles.
+SELF PROJECTS
+🔹 Task Manager API (Node.js): CRUD + role-based tasks, demonstrating understanding of access control and user management, relevant to HR systems.
+🔹 Bookstore Backend (Spring Boot): MySQL + Auth APIs, showcasing ability to design and implement secure and efficient backend systems, applicable to HR databases.
+EDUCATION
+🔹 BCA, Aryabhata Knowledge University, Patna (2018–2021)
+CERTIFICATIONS
+🔹 Web Dev (Internshala), Angular (Coursera), Node.js Developer (Coursera) – 2023

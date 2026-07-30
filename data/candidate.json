@@ -1,0 +1,66 @@
+{
+  "name": "Abhishek Kumar Patel",
+  "email": "patelabhishekkumar423@gmail.com",
+  "phone": "+91-9117113423",
+  "location": "Gurgaon, Haryana, India",
+
+  "experience": 3.6,
+
+  "skills": [
+    "Angular",
+    "React.js",
+    "Next.js",
+    "React Native",
+    "TypeScript",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "SCSS",
+    "RxJS",
+    "NgRx",
+    "REST APIs",
+    "Git",
+    "Postman",
+    "Swagger",
+    "Node.js",
+    "Java",
+    "Spring Boot",
+    "Python",
+    "FastAPI",
+    "AI",
+    "LangGraph",
+    "Responsive Design",
+    "Component Architecture",
+    "Agile"
+  ],
+
+  "linkedin": "",
+
+  "github": "",
+
+  "portfolio": "",
+
+  "notice_period": "30 days",
+
+  "current_ctc": "",
+
+  "expected_ctc": "",
+
+  "preferred_roles": [
+    "Angular Developer",
+    "Frontend Developer",
+    "Full Stack Developer",
+    "Python Developer",
+    "AI Engineer",
+    "GenAI Engineer",
+    "Software Engineer"
+  ],
+
+  "preferred_locations": ["Remote", "India"],
+
+  "seniority": "mid-level",
+
+  "willing_to_relocate": false,
+
+  "visa_required": false
+}

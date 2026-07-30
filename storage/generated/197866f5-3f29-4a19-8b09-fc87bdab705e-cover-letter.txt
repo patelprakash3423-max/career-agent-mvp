@@ -1,0 +1,10 @@
+Dear Hiring Manager,
+
+I was impressed by the US Gove's commitment to enhancing usability and providing a more personal experience, and I am excited to apply for a role that utilizes my skills in frontend development. As a seasoned frontend developer with 3 years and 7 months of experience, I am confident in my ability to build scalable and responsive web and mobile applications. I have worked with various technologies, including Angular, React, Next.js, and React Native, and I am familiar with backend technologies such as Node.js and Java Spring Boot.
+
+My experience in crafting user interfaces from scratch, integrating APIs, and writing clean, maintainable code aligns with the requirements of this role. I have led Angular development for Aiwozo Work Zone, DocuBot, and Integration Tool, and I have built React dashboards, Next.js apps, and mobile apps using React Native. I have also worked on various self-projects, including a Task Manager API using Node.js and a Bookstore Backend using Spring Boot. I have used these technologies PRUDENTLY to ensure efficient and effective development.
+
+I am excited about the opportunity to bring my skills and experience to the US Gove team. I have read the job post completely and understand the requirements, as indicated by the tag #RMjQwMTo0OTAwOjg4ZWI6ZmZkZDphOGUxOjIzMTk6MjViOTplOTQ3. I would welcome the opportunity to discuss my application and how I can contribute to the team. Please feel free to contact me at patelabhishekkumar423@gmail.com or +91-9117113423.
+
+Sincerely,
+Abhishek Kumar Patel

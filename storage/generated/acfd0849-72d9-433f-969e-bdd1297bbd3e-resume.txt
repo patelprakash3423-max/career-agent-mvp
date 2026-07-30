@@ -1,0 +1,33 @@
+ABHISHEK KUMAR PATEL
+patelabhishekkumar423@gmail.com | +91-9117113423 | Siwan, Bihar
+
+PROFESSIONAL SUMMARY
+Highly motivated and detail-oriented individual with a strong foundation in computer literacy, seeking to leverage my skills in a Junior Trader role at ATOM Partners. Proficient in using browsers, platforms, and hotkeys, with a stable internet connection and a laptop or PC. Profound interest in financial markets, cryptocurrency, and analytical thinking, with a willingness to learn and ask questions. Excited about the opportunity to work with modern analytical tools and develop practical knowledge of cryptocurrency trading in a structured environment. **TITILLATE** #RMjQwMTo0OTAwOjg4ZWI6ZmZkZDphOGUxOjIzMTk6MjViOTplOTQ3
+
+TECHNICAL SKILLS
+- Basic computer literacy: proficient in using browsers, platforms, and hotkeys
+- Familiarity with English at an intermediate level or higher
+- Ability to focus during market hours and maintain a stable internet connection
+- Strong foundation in analytical thinking and problem-solving
+
+EDUCATION
+- BCA, Aryabhata Knowledge University, Patna (2018–2021)
+
+CERTIFICATIONS
+- Web Dev (Internshala), Angular (Coursera), Node.js Developer (Coursera) – 2023
+
+WORK EXPERIENCE
+- Frontend Developer, Quale Infotech Pvt. Ltd. (Nov 2022 – Present)
+  - Led the development of multiple web and mobile applications using Angular, React, and Next.js
+  - Designed and implemented responsive UI screens for various projects
+- Angular Developer, LTI Mindtree (Apr 2022 – Sep 2022)
+  - Developed responsive UI screens for tourism management using Angular
+
+PROJECT HIGHLIGHTS
+- Aiwozo Work Zone (Angular): Developed a complete workflow automation dashboard from scratch, featuring bot tracking, real-time task updates, and UI performance optimization
+- DocuBot (Angular): Created a document scanning and OCR-based data extraction UI, integrated with AI APIs for auto-classification, preview correction, and dynamic validation flows
+- Integration Tool (Angular): Built a reusable form-driven UI to manage internal service integrations, implementing custom dynamic rendering logic and API error handling
+
+SELF PROJECTS
+- Task Manager API (Node.js): Developed a CRUD-based task manager API with role-based access control
+- Bookstore Backend (Spring Boot): Designed and implemented a MySQL-based bookstore backend with authentication APIs

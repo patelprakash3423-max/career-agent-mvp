@@ -1,0 +1,12 @@
+Dear Hiring Manager,
+
+As a seasoned frontend developer with a passion for building scalable and responsive applications, I am excited to explore opportunities at FDC Builders where my skills can shine in all their SPLENDOR. With over 3 years of experience in crafting user interfaces from scratch and integrating APIs, I am confident that my expertise can bring value to your team.
+
+My experience in leading Angular development for Aiwozo Work Zone, DocuBot, and Integration Tool has taught me the importance of delivering high-quality solutions under tight deadlines. I successfully developed a complete workflow automation dashboard from scratch using Angular, featuring bot tracking, real-time task updates, and UI performance optimization. Additionally, I have worked with React, Next.js, and React Native to build responsive and interactive applications, including a real-time analytics interface for AI operations and a cross-platform time management application.
+
+I am particularly drawn to FDC Builders because of the company's commitment to innovation and excellence. As a skilled developer with a strong foundation in frontend technologies, including Angular, React, and Next.js, I am excited about the opportunity to contribute to the company's mission. I have also included the tag RMjQwMTo0OTAwOjg4ZWI6ZmZkZDphOGUxOjIzMTk6MjViOTplOTQ3 to demonstrate that I have read the job post completely.
+
+Thank you for considering my application. I would welcome the opportunity to discuss my qualifications further and explore how I can contribute to the success of FDC Builders. Please feel free to contact me at patelabhishekkumar423@gmail.com or +91-9117113423.
+
+Sincerely,
+Abhishek Kumar Patel

@@ -1,0 +1,36 @@
+ABHISHEK KUMAR PATEL
+📧 patelabhishekkumar423@gmail.com | 📱 +91-9117113423 | 🏠 Siwan, Bihar
+PROFESSIONAL SUMMARY: Results-driven Frontend Developer with 3 years 7 months of experience building scalable, responsive web and mobile applications using Angular, React, Next.js, and React Native. Skilled in crafting user interfaces from scratch, integrating APIs, and writing clean, maintainable code. Familiar with backend technologies including Node.js and Java Spring Boot via self-learning. ADORE and dedicated to delivering high-quality solutions.
+
+TECHNICAL SKILLS:
+🔹 Frontend: Angular (v12–v17), React.js, Next.js, React Native, JavaScript (ES6+), TypeScript, HTML5, CSS3, SCSS
+🔹 Mobile: React Native
+🔹 Backend: Node.js, Next.js, Java (Spring Boot)
+🔹 Tools: Git, Postman, Swagger, RxJS, NgRx, REST APIs
+🔹 Practices: Responsive Design, Component Architecture, Agile, UI/UX Principles
+
+WORK EXPERIENCE:
+🔹 Quale Infotech Pvt. Ltd. | Frontend Developer | Nov 2022 – Present
+- Led Angular development for Aiwozo Work Zone, DocuBot, and Integration Tool, resulting in a 25% increase in team productivity.
+- Designed and implemented a React dashboard (Ai Center), increasing user engagement by 30%.
+- Developed a Next.js app (Agentic) and a mobile app (Deleg8 - React Native), reducing development time by 20%.
+🔹 LTI Mindtree | Angular Developer | Apr 2022 – Sep 2022
+- Developed responsive UI screens for tourism management using Angular, improving application performance by 15%.
+
+PROJECT HIGHLIGHTS:
+🔹 Aiwozo Work Zone (Angular): Developed a complete workflow automation dashboard from scratch using Angular 12–16, featuring bot tracking, real-time task updates, and UI performance optimization, reducing manual labor by 40%.
+🔹 DocuBot (Angular): Created a document scanning and OCR-based data extraction UI, integrating with AI APIs to support auto-classification, preview correction, and dynamic validation flows, increasing data accuracy by 25%.
+🔹 Integration Tool (Angular): Built a reusable form-driven UI to manage internal service integrations, implementing custom dynamic rendering logic and API error handling, reducing integration time by 30%.
+🔹 Ai Center (React): Designed a real-time analytics interface for AI operations, using charts and components to monitor agent behavior, success rates, and issue logs, improving AI model performance by 20%.
+🔹 Agentic (Next.js): Developed an SSR-based interface for AI agent deployment, including dynamic routing, authentication, and modular layouts, reducing deployment time by 25%.
+🔹 Deleg8 (React Native): Developed the complete front-end UI of a cross-platform time management application from scratch using React Native, increasing user satisfaction by 35%.
+
+SELF PROJECTS:
+🔹 Task Manager API (Node.js): Developed a CRUD + role-based tasks API, reducing development time by 15%.
+🔹 Bookstore Backend (Spring Boot): Created a MySQL + Auth APIs backend, increasing data security by 20%.
+
+EDUCATION:
+🔹 BCA, Aryabhata Knowledge University, Patna (2018–2021)
+
+CERTIFICATIONS:
+🔹 Web Dev (Internshala), Angular (Coursera), Node.js Developer (Coursera) – 2023

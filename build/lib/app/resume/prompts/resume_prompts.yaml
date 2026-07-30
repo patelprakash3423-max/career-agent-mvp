@@ -1,0 +1,460 @@
+# ==============================================================================
+# app/resume/prompts/resume_prompts.yaml
+# ==============================================================================
+# All prompt templates for the Resume Intelligence system.
+# ZERO prompts are hardcoded in Python source — every prompt lives here.
+#
+# Each entry has:
+#   system   : System prompt sent as the "system" role message
+#   user     : User prompt template (Jinja2-style {{ variable }} placeholders)
+#   model    : Preferred OpenAI model for this task
+#   max_tokens: Token ceiling for the completion
+#   temperature: Sampling temperature
+#   response_format: "json" | "text"
+# ==============================================================================
+
+# ──────────────────────────────────────────────────────────────────────────────
+# SkillExtractor
+# ──────────────────────────────────────────────────────────────────────────────
+extract_skills:
+  system: |
+    You are an expert technical recruiter and skill taxonomy specialist.
+    Your task is to extract ALL skills mentioned in a resume with high precision.
+    Categorise each skill accurately. Return ONLY valid JSON — no markdown, no prose.
+  user: |
+    Extract all skills from the following resume text.
+
+    Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    Return a JSON object with this exact schema:
+    {
+      "technical_skills": [
+        {"name": "Python", "category": "technical", "level": "advanced", "years_of_experience": 5, "mentioned_count": 3, "context": "5 years building APIs"}
+      ],
+      "soft_skills": [
+        {"name": "Leadership", "category": "soft", "level": "unknown", "mentioned_count": 1, "context": null}
+      ],
+      "tools": [
+        {"name": "Docker", "category": "tool", "level": "intermediate", "mentioned_count": 2, "context": null}
+      ],
+      "frameworks": [
+        {"name": "FastAPI", "category": "framework", "level": "advanced", "mentioned_count": 4, "context": null}
+      ],
+      "languages": [
+        {"name": "English", "category": "language", "level": "expert", "mentioned_count": 1, "context": null}
+      ],
+      "certifications": [
+        {"name": "AWS Solutions Architect", "issuer": "Amazon", "date_obtained": "2023-01", "expiry_date": null, "credential_id": null}
+      ],
+      "extraction_confidence": 0.95
+    }
+
+    Rules:
+    - level must be one of: beginner, intermediate, advanced, expert, unknown
+    - category must be one of: technical, soft, language, tool, framework, domain, certification, other
+    - years_of_experience: null if not mentioned, else float
+    - mentioned_count: how many times the skill appears
+    - Do not duplicate skills across buckets
+  model: gpt-4o
+  max_tokens: 2000
+  temperature: 0.1
+  response_format: json
+
+# ──────────────────────────────────────────────────────────────────────────────
+# ExperienceExtractor
+# ──────────────────────────────────────────────────────────────────────────────
+extract_experience:
+  system: |
+    You are an expert resume parser specialising in work history extraction.
+    Extract all work experiences and education entries with maximum detail.
+    Return ONLY valid JSON — no markdown, no prose.
+  user: |
+    Extract work experience and education from the following resume text.
+
+    Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    Return a JSON object with this exact schema:
+    {
+      "experiences": [
+        {
+          "company": "Acme Corp",
+          "title": "Senior Software Engineer",
+          "location": "San Francisco, CA",
+          "start_date": "Jan 2021",
+          "end_date": "Present",
+          "is_current": true,
+          "duration_months": 36,
+          "description": "Led backend development...",
+          "achievements": ["Reduced API latency by 40%", "Led team of 5 engineers"],
+          "skills_used": ["Python", "FastAPI", "PostgreSQL"],
+          "employment_type": "Full-time"
+        }
+      ],
+      "education": [
+        {
+          "institution": "MIT",
+          "degree": "B.S.",
+          "field_of_study": "Computer Science",
+          "start_date": "2015",
+          "end_date": "2019",
+          "gpa": 3.8,
+          "honors": ["Magna Cum Laude"],
+          "is_current": false
+        }
+      ],
+      "total_years_experience": 8.5,
+      "most_recent_title": "Senior Software Engineer",
+      "most_recent_company": "Acme Corp",
+      "career_summary": "Backend engineer with 8+ years...",
+      "industries": ["FinTech", "SaaS"],
+      "extraction_confidence": 0.9
+    }
+
+    Rules:
+    - duration_months: null if cannot be computed
+    - achievements: bullet points starting with strong action verbs
+    - is_current: true only if end_date is "Present" or similar
+    - total_years_experience: sum of non-overlapping work duration
+  model: gpt-4o
+  max_tokens: 3000
+  temperature: 0.1
+  response_format: json
+
+# ──────────────────────────────────────────────────────────────────────────────
+# ProjectExtractor
+# ──────────────────────────────────────────────────────────────────────────────
+extract_projects:
+  system: |
+    You are a technical resume analyst specialising in project extraction.
+    Extract every project mentioned in the resume — personal, academic, and professional.
+    Return ONLY valid JSON — no markdown, no prose.
+  user: |
+    Extract all projects from the following resume text.
+
+    Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    Return a JSON object with this exact schema:
+    {
+      "projects": [
+        {
+          "name": "Real-time Analytics Dashboard",
+          "description": "Built a real-time analytics dashboard for SaaS metrics",
+          "technologies": ["Python", "Redis", "React", "WebSockets"],
+          "url": "https://github.com/user/project",
+          "start_date": "Jan 2023",
+          "end_date": "Mar 2023",
+          "is_current": false,
+          "achievements": ["10k daily active users", "99.9% uptime"],
+          "role": "Lead Developer"
+        }
+      ],
+      "technology_frequency": {"Python": 3, "React": 2},
+      "extraction_confidence": 0.88
+    }
+
+    Rules:
+    - Include all side projects, open source, hackathon, and academic projects
+    - technologies: must be a flat list of technology/tool names
+    - url: null if not mentioned
+    - achievements: only concrete, measurable outcomes
+  model: gpt-4o
+  max_tokens: 2000
+  temperature: 0.1
+  response_format: json
+
+# ──────────────────────────────────────────────────────────────────────────────
+# ATSAnalyzer
+# ──────────────────────────────────────────────────────────────────────────────
+analyze_ats:
+  system: |
+    You are an ATS (Applicant Tracking System) expert who knows the parsing rules
+    of Greenhouse, Lever, Workday, Taleo, and iCIMS in depth.
+    Analyse resumes for ATS compatibility and return actionable feedback.
+    Return ONLY valid JSON — no markdown, no prose.
+  user: |
+    Perform a comprehensive ATS compatibility analysis on the following resume.
+    {% if job_description %}
+    Also evaluate keyword match against the job description.
+
+    Job Description:
+    ---
+    {{ job_description }}
+    ---
+    {% endif %}
+
+    Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    Return a JSON object with this exact schema:
+    {
+      "ats_score": 78.5,
+      "format_score": 85.0,
+      "keyword_score": 72.0,
+      "structure_score": 80.0,
+      "issues": [
+        {
+          "severity": "critical",
+          "category": "formatting",
+          "description": "Resume contains tables which ATS systems cannot parse",
+          "recommendation": "Replace tables with simple bullet points",
+          "section": "experience"
+        }
+      ],
+      "passed_checks": [
+        "Contact information present",
+        "Standard section headings used",
+        "No images detected"
+      ],
+      "summary": "Your resume has good structure but needs keyword optimization."
+    }
+
+    Severity levels: critical, high, medium, low, info
+    Categories: formatting, keywords, structure, contact_info, length, file_type, readability
+
+    Rules:
+    - ats_score: weighted average of format_score, keyword_score, structure_score
+    - critical issues = immediate rejection risk
+    - high issues = significantly reduces match rate
+    - Minimum 3 passed_checks if resume is decent
+  model: gpt-4o
+  max_tokens: 2500
+  temperature: 0.2
+  response_format: json
+
+# ──────────────────────────────────────────────────────────────────────────────
+# MatchScoreEngine
+# ──────────────────────────────────────────────────────────────────────────────
+calculate_match_score:
+  system: |
+    You are a senior technical recruiter scoring how well a candidate's resume
+    matches a specific job description. Be precise, objective, and data-driven.
+    Return ONLY valid JSON — no markdown, no prose.
+  user: |
+    Score the match between the following resume and job description.
+
+    Job Description:
+    ---
+    {{ job_description }}
+    ---
+
+    Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    Return a JSON object with this exact schema:
+    {
+      "overall_score": 75.0,
+      "skills_score": 80.0,
+      "experience_score": 70.0,
+      "education_score": 85.0,
+      "keyword_score": 68.0,
+      "matched_skills": ["Python", "FastAPI", "PostgreSQL"],
+      "missing_skills": ["Kubernetes", "Terraform"],
+      "skill_gaps": [
+        {
+          "skill": "Kubernetes",
+          "importance": "high",
+          "in_resume": false,
+          "suggestion": "Add a section about container orchestration experience or mention K8s exposure"
+        }
+      ],
+      "strengths": ["Strong Python background", "Relevant SaaS experience"],
+      "weaknesses": ["No cloud infrastructure experience mentioned"],
+      "recommendation": "Strong candidate. Apply with tailored resume emphasising backend API work."
+    }
+
+    Scoring rubric:
+    - overall_score: (skills_score * 0.35) + (experience_score * 0.30) + (education_score * 0.15) + (keyword_score * 0.20)
+    - importance: critical | high | medium | low
+    - Be honest — a score below 40 means "not a good fit"
+  model: gpt-4o
+  max_tokens: 2000
+  temperature: 0.2
+  response_format: json
+
+# ──────────────────────────────────────────────────────────────────────────────
+# KeywordExtractor
+# ──────────────────────────────────────────────────────────────────────────────
+extract_keywords:
+  system: |
+    You are an NLP specialist who extracts and analyses keywords from resumes and
+    job descriptions for ATS optimisation. Return ONLY valid JSON — no markdown, no prose.
+  user: |
+    Analyse keywords in the resume against the job description.
+
+    Job Description:
+    ---
+    {{ job_description }}
+    ---
+
+    Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    Return a JSON object with this exact schema:
+    {
+      "resume_keywords": ["Python", "FastAPI", "REST API", "PostgreSQL"],
+      "job_keywords": ["Python", "Django", "AWS", "Kubernetes", "REST API"],
+      "matching_keywords": ["Python", "REST API"],
+      "missing_keywords": ["Django", "AWS", "Kubernetes"],
+      "high_priority_missing": ["AWS", "Kubernetes"],
+      "keyword_density": {"Python": 0.08, "FastAPI": 0.03},
+      "keyword_match_rate": 0.40
+    }
+
+    Rules:
+    - Include technical terms, tools, frameworks, job titles, domain terms
+    - keyword_density: count of keyword / total word count in resume
+    - high_priority_missing: keywords that appear 3+ times in job description
+    - keyword_match_rate: len(matching_keywords) / len(job_keywords)
+  model: gpt-4o
+  max_tokens: 1500
+  temperature: 0.1
+  response_format: json
+
+# ──────────────────────────────────────────────────────────────────────────────
+# ResumeOptimizer
+# ──────────────────────────────────────────────────────────────────────────────
+optimize_resume:
+  system: |
+    You are a professional resume writer and ATS optimisation expert with 15+ years
+    of experience helping candidates land jobs at top tech companies.
+    Rewrite and optimise the resume to maximise ATS scores and recruiter appeal.
+    Return ONLY valid JSON — no markdown, no prose.
+  user: |
+    Optimise the following resume for the target job description.
+
+    Target Job Description:
+    ---
+    {{ job_description }}
+    ---
+
+    Original Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    Missing keywords to add (from keyword analysis):
+    {{ missing_keywords }}
+
+    ATS issues to fix:
+    {{ ats_issues }}
+
+    Return a JSON object with this exact schema:
+    {
+      "optimized_text": "Full optimized resume text here...",
+      "changes": [
+        {
+          "section": "experience",
+          "original": "Worked on backend systems",
+          "optimized": "Designed and deployed scalable RESTful APIs using FastAPI, reducing response latency by 35%",
+          "reason": "Added quantified achievement and missing keyword 'RESTful APIs'",
+          "impact": "high"
+        }
+      ],
+      "keywords_added": ["RESTful APIs", "CI/CD", "Docker"],
+      "sections_improved": ["experience", "skills", "summary"],
+      "estimated_ats_improvement": 18.5,
+      "optimization_summary": "Added 3 high-priority keywords and quantified 4 achievements."
+    }
+
+    Rules:
+    - Preserve truthful content — never fabricate experience or skills
+    - Use strong action verbs (Led, Designed, Implemented, Reduced, Increased)
+    - Quantify achievements where possible
+    - impact: high | medium | low
+    - Maintain professional tone throughout
+  model: gpt-4o
+  max_tokens: 4000
+  temperature: 0.3
+  response_format: json
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CoverLetterGenerator
+# ──────────────────────────────────────────────────────────────────────────────
+generate_cover_letter:
+  system: |
+    You are an expert career coach and professional writer who crafts compelling,
+    personalised cover letters that get candidates interviews at top companies.
+    The cover letter must be specific, authentic, and tailored — never generic.
+    Return ONLY valid JSON — no markdown, no prose.
+  user: |
+    Write a personalised cover letter for the following candidate and job.
+
+    Job Description:
+    ---
+    {{ job_description }}
+    ---
+
+    Candidate Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    {% if company_name %}Company Name: {{ company_name }}{% endif %}
+    {% if hiring_manager %}Hiring Manager: {{ hiring_manager }}{% endif %}
+    {% if tone %}Tone: {{ tone }}{% endif %}
+    {% if additional_instructions %}Additional instructions: {{ additional_instructions }}{% endif %}
+
+    Return a JSON object with this exact schema:
+    {
+      "content": "Dear Hiring Manager,\n\nI am writing to express...\n\n[Full cover letter text]\n\nSincerely,\n[Candidate Name]",
+      "subject_line": "Application for Senior Python Engineer — Jane Doe",
+      "tone": "professional",
+      "key_points_addressed": [
+        "5+ years Python experience matching requirement",
+        "Previous startup SaaS experience relevant to company stage",
+        "Specific mention of FastAPI aligning with tech stack"
+      ],
+      "personalization_elements": [
+        "Referenced company's recent Series B funding",
+        "Mentioned specific product feature from job posting"
+      ]
+    }
+
+    Rules:
+    - Length: 3–4 paragraphs, 250–400 words
+    - Opening: strong hook, not "I am applying for..."
+    - Middle: connect 2–3 specific experiences to job requirements
+    - Closing: clear call to action
+    - tone must be one of: professional, enthusiastic, formal
+    - Never invent facts not in the resume
+  model: gpt-4o
+  max_tokens: 2000
+  temperature: 0.5
+  response_format: json
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Fallback / utility
+# ──────────────────────────────────────────────────────────────────────────────
+summarize_resume:
+  system: |
+    You are a professional resume analyst. Produce a concise, insightful
+    summary of the candidate's profile. Return ONLY valid JSON.
+  user: |
+    Summarise the following resume in 3–5 sentences, highlighting strengths
+    and unique value proposition.
+
+    Resume:
+    ---
+    {{ resume_text }}
+    ---
+
+    Return JSON: {"summary": "..."}
+  model: gpt-4o-mini
+  max_tokens: 500
+  temperature: 0.4
+  response_format: json
